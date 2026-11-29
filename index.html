@@ -1,0 +1,290 @@
+<!doctype html><html lang="en" data-mode="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>I&amp;M Games · Puzzle games made with ideas &amp; mischief</title>
+<meta name="description" content="I&amp;M Games is an independent studio making puzzle games for Android: Etchling, a calm sudoku, and Jiggly Jam, a slide-and-match jelly puzzle (coming soon).">
+<link rel="canonical" href="https://iandmgames.github.io/">
+<meta name="theme-color" content="#0C0F24" id="tc">
+<meta property="og:type" content="website"><meta property="og:site_name" content="I&amp;M Games">
+<meta property="og:title" content="I&amp;M Games · Puzzle games made with ideas &amp; mischief">
+<meta property="og:description" content="Meet Inventor &amp; Mischief, and the puzzle games they make.">
+<meta property="og:image" content="https://iandmgames.github.io/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon-48.png"><link rel="apple-touch-icon" href="assets/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* Layout: a pinned 4-beat scroll story with living characters, then games, a scroll-filled statement, the duo and a follow panel. Lights switch day (cream) / night (navy). */
+:root{--teal:#17A589;--teal-hi:#3CCBA9;--purple:#7B5CD6;--purple-hi:#A68BFF;--sun:#FFC93C;--cream:#FDF6E9;--navy:#0C0F24;
+ --display:"Fredoka",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.2,.75,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+html[data-mode=day]{--bg:#FDF6E9;--bg2:#FFFDF8;--ink:#1E2030;--muted:#5E5C70;--line:rgba(30,32,48,.10);--t:#17A589;--p:#7B5CD6;--card:#FFFDF8;--dim:0}
+html[data-mode=night]{--bg:#0C0F24;--bg2:#141A3A;--ink:#F3F1FF;--muted:#A9A6C9;--line:rgba(255,255,255,.10);--t:#3CCBA9;--p:#A68BFF;--card:#151B3D;--dim:1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 var(--body);overflow-x:hidden;transition:background .9s var(--ease),color .9s var(--ease)}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.02;margin:0;text-wrap:balance}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.t{color:var(--t)}.p{color:var(--p)}
+.skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:600}.skip:focus{top:12px}
+.night-sky{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--dim);transition:opacity 1.2s var(--ease);
+ background:radial-gradient(900px 600px at 70% 30%,rgba(166,139,255,.22),transparent 70%),radial-gradient(700px 500px at 20% 75%,rgba(60,203,169,.14),transparent 70%)}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:calc(var(--dim)*.9);transition:opacity 1.2s;
+ background-image:radial-gradient(1.6px 1.6px at 12% 22%,#fff9,transparent),radial-gradient(1.2px 1.2px at 32% 64%,#fff7,transparent),radial-gradient(1.6px 1.6px at 72% 14%,#fff8,transparent),radial-gradient(1.2px 1.2px at 88% 52%,#fff6,transparent),radial-gradient(1.4px 1.4px at 54% 38%,#fff7,transparent),radial-gradient(1.2px 1.2px at 8% 88%,#fff6,transparent),radial-gradient(1.4px 1.4px at 92% 86%,#fff6,transparent);animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{to{filter:brightness(.5)}}
+.flash{position:fixed;inset:0;background:#FFF6D6;pointer-events:none;z-index:50;opacity:0}
+.flash.go{animation:flash .7s ease-out}@keyframes flash{0%{opacity:0}15%{opacity:.85}100%{opacity:0}}
+.progress{position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal-hi),var(--purple-hi));z-index:40}
+nav.top{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:22px;padding:8px 8px 8px 20px;border-radius:999px;background:color-mix(in srgb,var(--bg2) 78%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);white-space:nowrap}
+nav .brand{display:flex;align-items:center;gap:8px;font:700 19px var(--display);text-decoration:none}nav .brand img{width:22px;height:auto}
+nav .l{color:var(--muted);text-decoration:none;font-size:15px}nav .l:hover{color:var(--ink)}
+.switch{display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:7px 14px 7px 7px;background:var(--ink);color:var(--bg);font:600 14px var(--body);cursor:pointer;transition:background .9s,color .9s}
+.switch .b{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF7CF,#FFC93C 60%,#E8960C);box-shadow:0 0 14px 3px rgba(255,201,60,.55);transition:all .6s}
+html[data-mode=day] .switch .b{background:radial-gradient(circle at 40% 35%,#9a9cb0,#4d5068);box-shadow:none}
+@media(max-width:640px){nav .l{display:none}nav.top{gap:12px}}
+@media(max-width:480px){nav .brand span{display:none}nav .brand img{width:26px}}
+
+/* ---------- story ---------- */
+.story{height:420vh;position:relative;z-index:1}
+.pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding-top:calc(92px + env(safe-area-inset-top,0px));padding-bottom:22px}
+.lines{position:relative;height:clamp(110px,18vh,190px);text-align:center}
+.line{position:absolute;left:0;right:0;top:50%;display:block;font:700 clamp(40px,6.2vw,92px)/1.04 var(--display);letter-spacing:-.025em;opacity:0;transform:translateY(calc(-50% + 30px));transition:opacity .6s var(--ease),transform .6s var(--ease);padding:0 12px;margin:0 auto}
+.line.on{opacity:1;transform:translateY(-50%)}
+.line.final{font-size:clamp(32px,4.6vw,70px);max-width:20ch}
+.stage{position:relative;width:min(1000px,96vw);margin:0 auto;height:100%}
+/* actor = scroll transform; rig = cursor lean + reactions; body img = idle motion; lids = blinks */
+.actor{position:absolute;bottom:4%;left:50%;will-change:transform,opacity}
+.actor .rig{position:relative;height:100%;transform-origin:50% 100%;transition:transform .5s var(--ease)}
+.actor img.body{height:100%;width:auto;max-width:none}
+.inv{height:84%}.mis{height:56%}.tug{height:88%;opacity:0}.tug img{height:100%;width:auto;max-width:none}.amp{height:62%;bottom:10%;opacity:0}.amp img{height:100%;width:auto;max-width:none}
+.inv img.body{animation:breathe 3.6s ease-in-out infinite;transform-origin:50% 100%}
+.mis img.body{animation:bounce 2.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes breathe{50%{transform:scale(1.012,1.022)}}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-3%) scale(.98,1.03)}55%{transform:translateY(-3%) scale(.98,1.03)}85%{transform:translateY(0) scale(1.04,.96)}}
+.lid{position:absolute;transform:scaleY(0);transform-origin:50% 0;transition:transform .07s ease-in;pointer-events:none}
+.blink .lid{transform:scaleY(1)}
+.inv .lid{background:#13282A;border-radius:6px;width:8.5%;height:8%;top:40.4%}.inv .lid.l{left:36%}.inv .lid.r{left:55.6%}
+.mis .lid{background:#8C6BD8;border-radius:50% 50% 45% 45%;width:20%;height:19%;top:36%}.mis .lid.l{left:23.4%}.mis .lid.r{left:53.6%}
+.inv.jump .rig{animation:think .9s var(--spring)}@keyframes think{30%{transform:rotate(-7deg)}60%{transform:rotate(5deg)}}
+.mis.jump .rig{animation:hop .8s var(--spring)}@keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-38%) rotate(-200deg)}70%{transform:translateY(-8%) rotate(-360deg)}100%{transform:translateY(0) rotate(-360deg)}}
+.halo{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,214,102,.55),rgba(255,201,60,0) 65%);opacity:calc(var(--dim)*.95);transition:opacity 1s;animation:pulse 2.6s ease-in-out infinite}
+.halo.flick{animation:flick .5s steps(5)}@keyframes flick{0%,40%,80%{opacity:.15}20%,60%,100%{opacity:calc(var(--dim)*.95)}}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.hit{position:absolute;cursor:pointer;z-index:3;background:transparent;border:0;padding:0;-webkit-appearance:none;appearance:none}
+.hit.bulb{border-radius:50%}
+.hit:focus-visible{outline:3px solid var(--sun);outline-offset:4px;border-radius:24px}
+.cue{position:absolute;font:600 13px var(--display);background:var(--sun);color:#1E2030;padding:6px 12px;border-radius:999px;white-space:nowrap;transform:rotate(-6deg);animation:nudge 2.2s ease-in-out infinite;z-index:4;pointer-events:none;transition:opacity .4s}
+@keyframes nudge{50%{transform:rotate(-6deg) translateY(-6px)}}
+.bubble{position:absolute;z-index:5;pointer-events:none;font:600 clamp(14px,1.3vw,17px)/1.25 var(--display);background:var(--bg2);color:var(--ink);border:2px solid var(--line);padding:10px 14px;border-radius:18px;max-width:220px;opacity:0;transform:translateY(8px) scale(.9);transform-origin:var(--o,0% 100%);transition:opacity .25s,transform .35s var(--spring);box-shadow:0 12px 30px -16px rgba(0,0,0,.45)}
+.bubble.on{opacity:1;transform:none}
+#bInv{--o:100% 100%}#bInv:after{left:auto;right:18px}
+.bubble:after{content:"";position:absolute;bottom:-9px;left:var(--tail,24px);width:14px;height:14px;background:inherit;border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.foot{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.sub{color:var(--muted);font-size:clamp(16px,1.5vw,19px);max-width:36em;margin:0;min-height:1.6em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none}
+.ctas.on{opacity:1;transform:none;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .25s var(--ease),box-shadow .3s,background .9s,color .9s;border:0;font-size:16px;cursor:pointer}
+.btn:hover{transform:translateY(-3px)}
+.btn.main{background:var(--ink);color:var(--bg)}
+html[data-mode=night] .btn.main{background:linear-gradient(90deg,var(--teal-hi),var(--purple-hi));color:#0C0F24;box-shadow:0 0 34px rgba(166,139,255,.45)}
+.btn.ghost{border:1.5px solid var(--line);color:var(--ink);background:transparent}
+.dots{display:flex;gap:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}.dots i.on{background:var(--t);transform:scale(1.3)}
+.scroll-cue{font:600 12px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);animation:bob 1.8s ease-in-out infinite;transition:opacity .3s}@keyframes bob{50%{transform:translateY(6px)}}
+@media(max-width:640px){.inv{height:56%}.mis{height:36%}.amp{height:42%}.tug{height:62%}}
+
+/* ---------- content ---------- */
+main{position:relative;z-index:1}
+section{padding-block:110px}
+.eyebrow{font:600 13px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.head{max-width:760px;margin-bottom:52px}.head h2{font-size:clamp(38px,5vw,66px);margin-top:12px}
+.games{display:grid;grid-template-columns:1fr;gap:28px}@media(min-width:900px){.games{grid-template-columns:1fr 1fr}}
+.tilt{perspective:1100px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:32px;overflow:hidden;transition:transform .25s ease-out,box-shadow .4s,background .9s;transform-style:preserve-3d}
+.card:hover{box-shadow:0 40px 80px -40px rgba(30,32,48,.5)}html[data-mode=night] .card:hover{box-shadow:0 40px 90px -30px rgba(166,139,255,.55)}
+.card .pic{overflow:hidden;aspect-ratio:1/1}.card .pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.card .b{padding:28px 30px 32px;display:flex;flex-direction:column;gap:12px}
+.card .ttl{display:flex;align-items:center;gap:14px}.card .ttl img{width:58px;height:58px;border-radius:15px}
+.card h3{font-size:clamp(34px,3.4vw,46px)}.card p{color:var(--muted);margin:0}
+.tag{align-self:flex-start;font:600 13px var(--body);padding:7px 12px;border-radius:999px;background:color-mix(in srgb,var(--t) 16%,transparent);color:var(--t)}
+.tag.soon{background:color-mix(in srgb,var(--p) 18%,transparent);color:var(--p)}
+.card .act{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}.card .act a.sm{font-size:15px;color:var(--muted)}
+.statement{padding-block:140px}
+.statement h2{font-size:clamp(40px,6.4vw,100px);max-width:15ch}
+.statement .w{color:color-mix(in srgb,var(--ink) 18%,transparent);transition:color .35s}
+.statement .w.lit{color:var(--ink)}.statement .w.lit.t{color:var(--t)}.statement .w.lit.p{color:var(--p)}
+.duo{display:grid;grid-template-columns:1fr;gap:22px;align-items:stretch}@media(min-width:900px){.duo{grid-template-columns:1fr 1fr}}
+.who{border-radius:30px;padding:34px;display:grid;grid-template-columns:130px 1fr;gap:26px;align-items:center;border:1px solid var(--line);background:var(--card);transition:background .9s}
+.who img{width:130px;height:auto;transition:transform .5s var(--spring)}.who:hover img{transform:rotate(-7deg) scale(1.08)}
+.who h3{font-size:36px}.who .role{font:600 12px var(--body);letter-spacing:.16em;text-transform:uppercase}.who p{margin:8px 0 0;color:var(--muted)}
+@media(max-width:520px){.who{grid-template-columns:1fr}.who img{width:110px}}
+.follow{border-radius:40px;padding:64px clamp(24px,5vw,64px);display:grid;grid-template-columns:1fr;gap:28px;align-items:center;background:var(--ink);color:var(--bg);transition:background .9s,color .9s}
+html[data-mode=night] .follow{background:linear-gradient(135deg,#1C1450,#0E3A47);color:#F3F1FF}
+@media(min-width:900px){.follow{grid-template-columns:1.15fr .85fr}}
+.follow h2{font-size:clamp(34px,4.4vw,58px)}.follow p{opacity:.85;margin:14px 0 26px}.follow p a{color:inherit}
+.follow .row{display:flex;gap:12px;flex-wrap:wrap}.follow .btn{background:var(--bg);color:var(--ink)}
+html[data-mode=night] .follow .btn{background:#fff;color:#0C0F24}
+.follow img{width:min(420px,100%);height:auto;justify-self:center;filter:drop-shadow(0 24px 30px rgba(0,0,0,.3));animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-2deg) translateY(-6px)}}
+footer{position:relative;z-index:1;padding-block:44px 90px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+/* peeking Mischief */
+.peek{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:-120px;z-index:20;width:96px;border:0;background:transparent;padding:0;cursor:pointer;transition:bottom .6s var(--spring)}
+.peek.on{bottom:-26px}.peek img{width:100%;height:auto}.peek:hover img{transform:rotate(-8deg)}
+.peek .bubble{right:70px;bottom:92px;--o:100% 100%;--tail:auto;width:max-content;max-width:min(240px,70vw);white-space:normal;text-align:left}.peek .bubble:after{left:auto;right:20px}
+.fade{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}.fade.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.story{height:auto}.pin{position:relative;height:auto;min-height:0;padding-top:110px}
+ .stage{height:420px}.fade{opacity:1;transform:none}.line{display:none}.line.final{display:block;opacity:1;transform:none;position:relative;top:auto}.ctas{opacity:1;transform:none;pointer-events:auto}.bubble{display:none}}
+</style></head><body>
+<a class="skip" href="#games">Skip to our games</a>
+<div class="night-sky"></div><div class="stars"></div><div class="flash" id="flash"></div><div class="progress" id="prog"></div>
+<nav class="top" aria-label="Main"><a class="brand" href="#top"><img src="assets/amp3d-small.webp" width="22" height="30" alt=""><span><span class="t">I</span>&amp;<span class="p">M</span> Games</span></a>
+<a class="l" href="#games">Games</a><a class="l" href="#studio">Studio</a><a class="l" href="#follow">Follow</a>
+<button class="switch" id="sw" type="button" aria-pressed="false"><span class="b"></span><span id="swl">Lights on</span></button></nav>
+
+<div class="story" id="top"><div class="pin" id="pin">
+  <div class="lines">
+    <div class="line on" aria-hidden="true">One builds.</div>
+    <div class="line" aria-hidden="true">One breaks.</div>
+    <div class="line" aria-hidden="true">They argue about <span class="p">everything.</span></div>
+    <h1 class="line final">Puzzle games made with <span class="t">ideas</span> &amp; <span class="p">mischief.</span></h1>
+  </div>
+  <div class="stage" id="stage">
+    <div class="halo" id="halo"></div>
+    <div class="actor inv" id="inv"><div class="rig"><img class="body" src="assets/inventor.webp" width="261" height="491" alt="Inventor, a tall teal robot with a lightbulb head"><span class="lid l"></span><span class="lid r"></span></div></div>
+    <div class="actor mis" id="mis"><div class="rig"><img class="body" src="assets/mischief.webp" width="313" height="325" alt="Mischief, a round purple gremlin with a devil tail"><span class="lid l"></span><span class="lid r"></span></div></div>
+    <div class="actor tug" id="tug"><img src="assets/tug-cut.webp" width="1123" height="725" alt="Mischief pulls Inventor off balance"></div>
+    <div class="actor amp" id="amp"><img src="assets/amp3d.webp" width="520" height="714" alt="The I&amp;M ampersand: Inventor's lightbulb loop and Mischief's devil tail"></div>
+    <button class="hit bulb" id="bulb" type="button" aria-label="Switch the lights"></button>
+    <button class="hit" id="hitInv" type="button" aria-label="Poke Inventor"></button>
+    <button class="hit" id="hitMis" type="button" aria-label="Poke Mischief"></button>
+    <span class="cue" id="cue">turn on the light</span>
+    <div class="bubble" id="bInv" role="status"></div>
+    <div class="bubble" id="bMis" role="status"></div>
+  </div>
+  <div class="foot">
+    <p class="sub" id="sub">Meet Inventor. He designs every puzzle.</p>
+    <div class="ctas" id="ctas"><a class="btn main" href="#games">Explore our games</a><a class="btn ghost" href="https://www.youtube.com/@Play.IMGames">Watch on YouTube</a></div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="scroll-cue" id="sc" aria-hidden="true">Scroll</div>
+  </div>
+</div></div>
+
+<main>
+<section id="games"><div class="wrap">
+  <div class="head fade"><div class="eyebrow">Our games</div><h2>What survives the fight.</h2></div>
+  <div class="games">
+    <div class="tilt fade"><article class="card"><div class="pic"><img class="px" src="assets/scene-etchling.webp" width="1100" height="1100" loading="lazy" alt="Inventor writes numbers into a sudoku grid while Mischief sneaks up with an eraser"></div>
+      <div class="b"><span class="tag">Out now on Google Play</span><div class="ttl"><img src="assets/icon-etchling.png" width="58" height="58" alt="Etchling icon"><h3>Etchling</h3></div>
+      <p>A calm, soothing sudoku for quiet moments. Clean boards, a gentle pace, and a fresh puzzle whenever you want one.</p>
+      <div class="act"><a class="btn main" href="https://play.google.com/store/apps/details?id=com.iandmgames.etchling&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dstudio_home">Get it on Google Play</a><a class="sm" href="https://muhammaduzair911-cyber.github.io/iandmgames-privacy/etchling/">Privacy policy</a></div></div></article></div>
+    <div class="tilt fade"><article class="card"><div class="pic"><img class="px" src="assets/scene-jigglyjam.webp" width="1100" height="1100" loading="lazy" alt="Inventor slides a red jelly cube off the Jiggly Jam board while Mischief bounces on a green jelly"></div>
+      <div class="b"><span class="tag soon">Coming soon</span><div class="ttl"><img src="assets/icon-jigglyjam.png" width="58" height="58" alt="Jiggly Jam icon"><h3>Jiggly Jam</h3></div>
+      <p>Tap a jelly, slide it off the board, match three in the dock. Hand-made levels, a Daily puzzle and Endless mode, all playable offline.</p>
+      <div class="act"><span class="btn ghost" style="cursor:default">Coming soon to Google Play</span><a class="sm" href="https://muhammaduzair911-cyber.github.io/iandmgames-privacy/jiggly-jam/">Privacy policy</a></div></div></article></div>
+  </div>
+</div></section>
+
+<section class="statement"><div class="wrap"><h2 id="stmt">Built by Inventor. Broken by Mischief. Played by you.</h2></div></section>
+
+<section id="studio" style="padding-top:0"><div class="wrap">
+  <div class="head fade"><div class="eyebrow">The studio</div><h2>Meet Inventor <span class="p">&amp;</span> Mischief.</h2></div>
+  <div class="duo">
+    <article class="who fade"><img src="assets/inventor.webp" width="261" height="491" loading="lazy" alt="Inventor"><div><span class="role t">The builder</span><h3>Inventor</h3><p>Calm, careful, lightbulb always on. Designs every level, then solves it a hundred times to be sure it's fair.</p></div></article>
+    <article class="who fade"><img src="assets/mischief.webp" width="313" height="325" loading="lazy" alt="Mischief"><div><span class="role p">The breaker</span><h3>Mischief</h3><p>Pokes, squishes and erases anything Inventor builds, so the fun (and every bug) gets found before you play.</p></div></article>
+  </div>
+</div></section>
+
+<section id="follow" style="padding-top:0"><div class="wrap"><div class="follow fade">
+  <div><div class="eyebrow" style="color:inherit;opacity:.65">Follow the duo</div><h2 style="margin-top:12px">New levels, behind the scenes, and whatever Mischief broke this week.</h2>
+    <p>Say hello: <a href="mailto:iandmgames.studio@gmail.com">iandmgames.studio@gmail.com</a></p>
+    <div class="row"><a class="btn" href="https://www.youtube.com/@Play.IMGames">YouTube</a><a class="btn" href="https://www.tiktok.com/@play.imgames">TikTok</a><a class="btn" href="https://www.facebook.com/profile.php?id=61596876488467">Facebook</a></div></div>
+  <img src="assets/duo-cut.webp" width="900" height="732" loading="lazy" alt="Inventor and Mischief hold up the ampersand sign together">
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 I&amp;M Games · No cookies, no tracking.</span><span>Privacy: <a href="https://muhammaduzair911-cyber.github.io/iandmgames-privacy/etchling/">Etchling</a> · <a href="https://muhammaduzair911-cyber.github.io/iandmgames-privacy/jiggly-jam/">Jiggly Jam</a></span><span>Google Play is a trademark of Google LLC.</span></div></footer>
+<button class="peek" id="peek" type="button" aria-label="Back to top"><div class="bubble" id="bPeek"></div><img src="assets/mischief.webp" width="313" height="325" alt=""></button>
+
+<script>
+const R=document.documentElement, rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const clamp=t=>Math.max(0,Math.min(1,t)), ease=t=>1-Math.pow(1-t,3), lerp=(a,b,t)=>a+(b-a)*t, pick=a=>a[Math.floor(Math.random()*a.length)];
+/* ---------- lights ---------- */
+function setMode(m,fx){R.dataset.mode=m; $('swl').textContent=m==='night'?'Lights on':'Lights off'; $('sw').setAttribute('aria-pressed',String(m==='day'));
+ $('tc').setAttribute('content',m==='night'?'#0C0F24':'#FDF6E9'); try{localStorage.setItem('im-mode',m)}catch(e){}
+ if(fx&&!rm&&m==='day'){const f=$('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');}}
+const toggle=()=>{setMode(R.dataset.mode==='night'?'day':'night',true); say('inv',R.dataset.mode==='day'?'Lights on. Back to work!':'Lights off. Ooh, spooky.');};
+$('sw').onclick=toggle; $('bulb').onclick=toggle;
+try{const m=localStorage.getItem('im-mode'); if(m==='day'||m==='night') setMode(m,false);}catch(e){}
+if(/mode=day/.test(location.search)) setMode('day',false);
+/* ---------- speech ---------- */
+const bubbleTimers={};
+function say(who,text,ms=2200){ if(rm) return; const b=who==='inv'?$('bInv'):who==='mis'?$('bMis'):$('bPeek'); if(!b) return;
+ b.textContent=text; b.classList.add('on'); clearTimeout(bubbleTimers[who]); bubbleTimers[who]=setTimeout(()=>b.classList.remove('on'),ms); }
+/* ---------- blinking ---------- */
+function blinkLoop(el){ if(rm) return; const go=()=>{ el.classList.add('blink'); setTimeout(()=>el.classList.remove('blink'),130);
+  if(Math.random()<.25) setTimeout(()=>{el.classList.add('blink'); setTimeout(()=>el.classList.remove('blink'),120)},260);
+  setTimeout(go,2200+Math.random()*3800); }; setTimeout(go,900+Math.random()*1500); }
+blinkLoop($('inv')); blinkLoop($('mis'));
+setInterval(()=>{ if(!rm && R.dataset.mode==='night' && Math.random()<.35){ const h=$('halo'); h.classList.remove('flick'); void h.offsetWidth; h.classList.add('flick'); } },4000);
+/* ---------- pokes ---------- */
+const misLines=['Hehe!','Oops, broke it!','Boop!','Not my fault!','Again! Again!','I was never here.'];
+const invLines=['Hmm… let me fix that.','Please don\'t touch level 37.','I have an idea!','Who moved my jelly?','Calibrating fun…'];
+function poke(id,lines){ const el=$(id); el.classList.remove('jump'); void el.offsetWidth; el.classList.add('jump'); say(id==='inv'?'inv':'mis',pick(lines)); }
+$('hitInv').onclick=()=>poke('inv',invLines); $('hitMis').onclick=()=>poke('mis',misLines);
+/* ---------- cursor lean ---------- */
+let mx=.5; if(!rm) addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; mx=e.clientX/innerWidth;
+ ['inv','mis'].forEach(id=>{ const r=$(id).getBoundingClientRect(), c=(r.left+r.width/2)/innerWidth; $(id).querySelector('.rig').style.transform=`rotate(${(mx-c)*7}deg)`; }); },{passive:true});
+/* ---------- story ---------- */
+const subs=['Meet Inventor. He designs every puzzle.','Meet Mischief. He tries to break them.','Every level is a tug-of-war between the two.','I&M Games: two small games so far, more on the way.'];
+const beatTalk=[['inv','Level 37: perfect.'],['mis','Not anymore!'],['mis','Give it back!'],['inv','Welcome! Mind the jellies.']];
+const lines=[...document.querySelectorAll('.line')], dots=[...document.querySelectorAll('.dots i')];
+let beat=-1;
+function place(){
+ const st=$('stage'), W=st.offsetWidth, story=$('top');
+ const total=story.offsetHeight-innerHeight, p=rm?1:clamp(-story.getBoundingClientRect().top/total);
+ $('prog').style.transform=`scaleX(${clamp(scrollY/(document.documentElement.scrollHeight-innerHeight))})`;
+ const a=ease(clamp(p/.22)), b=ease(clamp((p-.2)/.2)), c=ease(clamp((p-.45)/.18)), d=ease(clamp((p-.68)/.22));
+ const inv=$('inv'), mis=$('mis'), tug=$('tug'), amp=$('amp'), iw=inv.offsetWidth, mw=mis.offsetWidth;
+ let ix=lerp(0,-W*.08,a), mxp=lerp(W*.75,W*.16,b);
+ if(d>0){ix=lerp(-W*.08,-W*.34,d); mxp=lerp(W*.16,W*.31,d);}
+ const hop=Math.abs(Math.sin(b*Math.PI*3))*(1-b)*60;
+ inv.style.transform=`translateX(${ix-iw/2}px)`;
+ mis.style.transform=`translateX(${mxp-mw/2}px) translateY(${-hop}px) rotate(${lerp(14,0,b)}deg)`;
+ const solo=clamp(1-c+d); inv.style.opacity=solo; mis.style.opacity=b>0?solo:0;
+ tug.style.opacity=clamp(c-d*1.4); tug.style.transform=`translateX(-50%) scale(${lerp(.92,1,c)})`;
+ amp.style.opacity=d>0.02?1:0; amp.style.transform=`translateX(-50%) translateY(${lerp(-110,0,d)}vh) rotate(${lerp(-220,0,d)}deg) scale(${lerp(.5,1,d)})`;
+ const sr=st.getBoundingClientRect(), ir=inv.getBoundingClientRect(), mr=mis.getBoundingClientRect();
+ const invVis=solo>.3, misVis=b>0&&solo>.3;
+ const bx=ir.left-sr.left+ir.width*.5, by=ir.top-sr.top+ir.height*.12, bs=ir.width*1.4;
+ const halo=$('halo'); halo.style.width=halo.style.height=bs*1.6+'px'; halo.style.left=(bx-bs*.8)+'px'; halo.style.top=(by-bs*.8)+'px'; halo.style.visibility=invVis?'visible':'hidden';
+ const hb=$('bulb'); hb.style.width=hb.style.height=bs*.7+'px'; hb.style.left=(bx-bs*.35)+'px'; hb.style.top=(by-bs*.35)+'px'; hb.style.display=invVis?'block':'none';
+ const hi=$('hitInv'); hi.style.left=(ir.left-sr.left)+'px'; hi.style.top=(ir.top-sr.top+ir.height*.3)+'px'; hi.style.width=ir.width+'px'; hi.style.height=ir.height*.7+'px'; hi.style.display=invVis?'block':'none';
+ const hm=$('hitMis'); hm.style.left=(mr.left-sr.left)+'px'; hm.style.top=(mr.top-sr.top)+'px'; hm.style.width=mr.width+'px'; hm.style.height=mr.height+'px'; hm.style.display=misVis?'block':'none';
+ const bi=$('bInv'), biEdge=bx-bs*.38; bi.style.top=(by-bs*.3)+'px';
+ if(biEdge-bi.offsetWidth<8){bi.style.right='auto'; bi.style.left='8px';} else {bi.style.left='auto'; bi.style.right=(sr.width-biEdge)+'px';}
+ const bm=$('bMis');
+ const cue=$('cue'); cue.style.left=(bx+bs*.42)+'px'; cue.style.top=(by+bs*.05)+'px'; cue.style.opacity=(invVis&&p<.45&&R.dataset.mode==='night'&&!bm.classList.contains('on'))?1:0; const mcx=(beat===2? sr.width*.38 : mr.left-sr.left+mr.width*.55); bm.style.left=(mcx-20)+'px'; bm.style.top=((beat===2? sr.height*.05 : mr.top-sr.top-70))+'px';
+ if(!invVis) bi.classList.remove('on'); if(!misVis&&beat!==2) bm.classList.remove('on');
+ const nb=rm?3:(p<.2?0:p<.45?1:p<.68?2:3);
+ if(nb!==beat){beat=nb; lines.forEach((l,i)=>l.classList.toggle('on',i===nb)); dots.forEach((x,i)=>x.classList.toggle('on',i<=nb)); $('sub').textContent=subs[nb]; $('ctas').classList.toggle('on',nb===3); $('sc').style.opacity=nb===3?0:1;
+  const [who,txt]=beatTalk[nb]; setTimeout(()=>say(who,txt,2600),350);}
+}
+/* ---------- statement fill, parallax, tilt ---------- */
+const stmt=$('stmt'); stmt.innerHTML=stmt.textContent.split(' ').map(w=>`<span class="w${/Inventor/.test(w)?' t':/Mischief/.test(w)?' p':''}">${w}</span>`).join(' ');
+const ws=[...stmt.querySelectorAll('.w')];
+function fill(){const r=stmt.getBoundingClientRect(), k=clamp((innerHeight*.85-r.top)/(innerHeight*.6)); const n=rm?ws.length:Math.round(k*ws.length); ws.forEach((w,i)=>w.classList.toggle('lit',i<n));}
+const px=[...document.querySelectorAll('.px')];
+function para(){px.forEach(i=>{const r=i.parentElement.getBoundingClientRect(); const t=(r.top+r.height/2-innerHeight/2)/innerHeight; i.style.transform=`scale(1.12) translateY(${t*-36}px)`});}
+if(!rm) document.querySelectorAll('.tilt').forEach(w=>{const c=w.firstElementChild;
+ w.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*9}deg) rotateX(${-y*9}deg)`});
+ w.addEventListener('pointerleave',()=>c.style.transform='')});
+/* ---------- peeking Mischief ---------- */
+let peekShown=false;
+function peekCheck(){ const near=scrollY+innerHeight>document.documentElement.scrollHeight-260; $('peek').classList.toggle('on',near);
+ if(near&&!peekShown){peekShown=true; setTimeout(()=>say('peek','Psst! Back to the top?',2600),500);} if(!near) peekShown=false; }
+$('peek').onclick=()=>{ say('peek','Wheee!',900); scrollTo({top:0,behavior:rm?'auto':'smooth'}); };
+/* ---------- loop ---------- */
+let raf=0; const tick=()=>{raf=0;place();fill();if(!rm)para();peekCheck();};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true}); addEventListener('resize',tick);
+addEventListener('load',tick); tick();
+const qy=new URLSearchParams(location.search).get('y'); if(qy){scrollTo(0,innerHeight*parseFloat(qy)); tick();}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+</script></body></html>
