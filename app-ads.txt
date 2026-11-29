@@ -1,0 +1,3 @@
+# app-ads.txt for I&M Games (Etchling, Jiggly Jam). Updated 2026-11-30.
+# Google AdMob
+google.com, pub-1459208728621639, DIRECT, f08c47fec0942fa0
