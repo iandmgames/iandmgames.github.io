@@ -168,4 +168,4 @@ zetaglobal.net, 525, RESELLER
 zmaticoo.com, 5135195, RESELLER
 
 # Meta Audience Network (business id, added 2026-11-30)
-facebook.com, 1435878415284822, RESELLER, c3e20eee3f780d68
+facebook.com, 1435878415284822, DIRECT, c3e20eee3f780d68
