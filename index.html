@@ -32,13 +32,13 @@ a{color:inherit}img{max-width:100%;display:block}
 .flash.go{animation:flash .7s ease-out}@keyframes flash{0%{opacity:0}15%{opacity:.85}100%{opacity:0}}
 .progress{position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal-hi),var(--purple-hi));z-index:40}
 nav.top{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:22px;padding:8px 8px 8px 20px;border-radius:999px;background:color-mix(in srgb,var(--bg2) 78%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);white-space:nowrap}
-nav .brand{display:flex;align-items:center;gap:8px;font:700 19px var(--display);text-decoration:none}nav .brand img{width:22px;height:auto}
+nav .brand{display:flex;align-items:center;gap:8px;font:700 19px var(--display);text-decoration:none}nav .brand img{width:48px;height:auto}
 nav .l{color:var(--muted);text-decoration:none;font-size:15px}nav .l:hover{color:var(--ink)}
 .switch{display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:7px 14px 7px 7px;background:var(--ink);color:var(--bg);font:600 14px var(--body);cursor:pointer;transition:background .9s,color .9s}
 .switch .b{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF7CF,#FFC93C 60%,#E8960C);box-shadow:0 0 14px 3px rgba(255,201,60,.55);transition:all .6s}
 html[data-mode=day] .switch .b{background:radial-gradient(circle at 40% 35%,#9a9cb0,#4d5068);box-shadow:none}
 @media(max-width:640px){nav .l{display:none}nav.top{gap:12px}}
-@media(max-width:480px){nav .brand span{display:none}nav .brand img{width:26px}}
+@media(max-width:480px){nav .brand span{display:none}nav .brand img{width:46px}}
 
 /* ---------- story ---------- */
 .story{height:420vh;position:relative;z-index:1}
@@ -134,7 +134,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 </style></head><body>
 <a class="skip" href="#games">Skip to our games</a>
 <div class="night-sky"></div><div class="stars"></div><div class="flash" id="flash"></div><div class="progress" id="prog"></div>
-<nav class="top" aria-label="Main"><a class="brand" href="#top"><img src="assets/amp3d-small.webp" width="22" height="30" alt=""><span><span class="t">I</span>&amp;<span class="p">M</span> Games</span></a>
+<nav class="top" aria-label="Main"><a class="brand" href="#top"><img src="assets/duo-nav.webp" width="48" height="39" alt=""><span><span class="t">I</span>&amp;<span class="p">M</span> Games</span></a>
 <a class="l" href="#games">Games</a><a class="l" href="#studio">Studio</a><a class="l" href="#follow">Follow</a>
 <button class="switch" id="sw" type="button" aria-pressed="false"><span class="b"></span><span id="swl">Lights on</span></button></nav>
 
