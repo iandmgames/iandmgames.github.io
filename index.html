@@ -52,7 +52,7 @@ html[data-mode=day] .switch .b{background:radial-gradient(circle at 40% 35%,#9a9
 .actor{position:absolute;bottom:4%;left:50%;will-change:transform,opacity}
 .actor .rig{position:relative;height:100%;transform-origin:50% 100%;transition:transform .5s var(--ease)}
 .actor img.body{height:100%;width:auto;max-width:none}
-.inv{height:84%}.mis{height:56%}.tug{height:88%;opacity:0}.tug img{height:100%;width:auto;max-width:none}.amp{height:62%;bottom:10%;opacity:0}.amp img{height:100%;width:auto;max-width:none}
+.inv{height:84%}.mis{height:56%}.tug{height:88%;opacity:0}.tug img{height:100%;width:auto;max-width:none}.amp{height:84%;bottom:4%;opacity:0}.amp img{height:100%;width:auto;max-width:none}
 .inv img.body{animation:breathe 3.6s ease-in-out infinite;transform-origin:50% 100%}
 .mis img.body{animation:bounce 2.2s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes breathe{50%{transform:scale(1.012,1.022)}}
@@ -86,7 +86,7 @@ html[data-mode=night] .btn.main{background:linear-gradient(90deg,var(--teal-hi),
 .btn.ghost{border:1.5px solid var(--line);color:var(--ink);background:transparent}
 .dots{display:flex;gap:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}.dots i.on{background:var(--t);transform:scale(1.3)}
 .scroll-cue{font:600 12px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);animation:bob 1.8s ease-in-out infinite;transition:opacity .3s}@keyframes bob{50%{transform:translateY(6px)}}
-@media(max-width:640px){.inv{height:56%}.mis{height:36%}.amp{height:42%}.tug{height:62%}}
+@media(max-width:640px){.inv{height:56%}.mis{height:36%}.amp{height:62%}.tug{height:62%}}
 
 /* ---------- content ---------- */
 main{position:relative;z-index:1}
@@ -150,7 +150,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
     <div class="actor inv" id="inv"><div class="rig"><img class="body" src="assets/inventor.webp" width="261" height="491" alt="Inventor, a tall teal robot with a lightbulb head"><span class="lid l"></span><span class="lid r"></span></div></div>
     <div class="actor mis" id="mis"><div class="rig"><img class="body" src="assets/mischief.webp" width="313" height="325" alt="Mischief, a round purple gremlin with a devil tail"><span class="lid l"></span><span class="lid r"></span></div></div>
     <div class="actor tug" id="tug"><img src="assets/tug-cut.webp" width="1123" height="725" alt="Mischief pulls Inventor off balance"></div>
-    <div class="actor amp" id="amp"><img src="assets/amp3d.webp" width="520" height="714" alt="The I&amp;M ampersand: Inventor's lightbulb loop and Mischief's devil tail"></div>
+    <div class="actor amp" id="amp"><img src="assets/duo-cut.webp" width="900" height="732" alt="I&amp;M Games: Inventor and Mischief hold up the ampersand sign together"></div>
     <button class="hit bulb" id="bulb" type="button" aria-label="Switch the lights"></button>
     <button class="hit" id="hitInv" type="button" aria-label="Poke Inventor"></button>
     <button class="hit" id="hitMis" type="button" aria-label="Poke Mischief"></button>
@@ -243,13 +243,12 @@ function place(){
  const a=ease(clamp(p/.22)), b=ease(clamp((p-.2)/.2)), c=ease(clamp((p-.45)/.18)), d=ease(clamp((p-.68)/.22));
  const inv=$('inv'), mis=$('mis'), tug=$('tug'), amp=$('amp'), iw=inv.offsetWidth, mw=mis.offsetWidth;
  let ix=lerp(0,-W*.08,a), mxp=lerp(W*.75,W*.16,b);
- if(d>0){ix=lerp(-W*.08,-W*.34,d); mxp=lerp(W*.16,W*.31,d);}
  const hop=Math.abs(Math.sin(b*Math.PI*3))*(1-b)*60;
  inv.style.transform=`translateX(${ix-iw/2}px)`;
  mis.style.transform=`translateX(${mxp-mw/2}px) translateY(${-hop}px) rotate(${lerp(14,0,b)}deg)`;
- const solo=clamp(1-c+d); inv.style.opacity=solo; mis.style.opacity=b>0?solo:0;
+ const solo=clamp(1-c); inv.style.opacity=solo; mis.style.opacity=b>0?solo:0;
  tug.style.opacity=clamp(c-d*1.4); tug.style.transform=`translateX(-50%) scale(${lerp(.92,1,c)})`;
- amp.style.opacity=d>0.02?1:0; amp.style.transform=`translateX(-50%) translateY(${lerp(-110,0,d)}vh) rotate(${lerp(-220,0,d)}deg) scale(${lerp(.5,1,d)})`;
+ amp.style.opacity=clamp(d*1.6); amp.style.transform=`translateX(-50%) translateY(${lerp(28,0,d)}px) scale(${lerp(.9,1,d)})`;
  const sr=st.getBoundingClientRect(), ir=inv.getBoundingClientRect(), mr=mis.getBoundingClientRect();
  const invVis=solo>.3, misVis=b>0&&solo>.3;
  const bx=ir.left-sr.left+ir.width*.5, by=ir.top-sr.top+ir.height*.12, bs=ir.width*1.4;
@@ -264,7 +263,7 @@ function place(){
  if(!invVis) bi.classList.remove('on'); if(!misVis&&beat!==2) bm.classList.remove('on');
  const nb=rm?3:(p<.2?0:p<.45?1:p<.68?2:3);
  if(nb!==beat){beat=nb; lines.forEach((l,i)=>l.classList.toggle('on',i===nb)); dots.forEach((x,i)=>x.classList.toggle('on',i<=nb)); $('sub').textContent=subs[nb]; $('ctas').classList.toggle('on',nb===3); $('sc').style.opacity=nb===3?0:1;
-  const [who,txt]=beatTalk[nb]; setTimeout(()=>say(who,txt,2600),350);}
+  if(nb<3){const [who,txt]=beatTalk[nb]; setTimeout(()=>say(who,txt,2600),350);}}
 }
 /* ---------- statement fill, parallax, tilt ---------- */
 const stmt=$('stmt'); stmt.innerHTML=stmt.textContent.split(' ').map(w=>`<span class="w${/Inventor/.test(w)?' t':/Mischief/.test(w)?' p':''}">${w}</span>`).join(' ');
